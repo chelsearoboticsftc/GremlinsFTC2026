@@ -23,11 +23,11 @@ public class blueAutoPark extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(132.6458, 8.8735, 180);
-    private final Pose path1 = poseFactory.of(129.8071, 23.5532, 180);
+    private final Pose start = poseFactory.of(132.4275, 8.5457, 180);
+    private final Pose point1 = poseFactory.of(126.4526, 21.5535, 180);
 
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+        return Paths.line(start, point1).linear(start, point1);
     }
 
        private Command autoRoutine() {

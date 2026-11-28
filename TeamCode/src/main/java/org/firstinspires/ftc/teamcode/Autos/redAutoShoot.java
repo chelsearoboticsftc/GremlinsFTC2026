@@ -28,42 +28,49 @@ public class redAutoShoot extends OpMode {
     private Follower follower;
     private gatesSubsystem gateServo;
     private shooterSubsystem shooter;
+
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(46.62, 8.7559, 90);
-    private final Pose path1Start = poseFactory.of(46.62, 8.7559, 90);
-    private final Pose path1 = poseFactory.of(5.8659, 103.9387, 0);
-    private final Pose path1Control1 = poseFactory.of(4.3129, 28.2583, 0);
-    private final Pose path1Control2 = poseFactory.of(52.1457, 89.3146, 0);
+    private final Pose start = poseFactory.of(87.0077, 133.8868, 90);
+    private final Pose point1 = poseFactory.of(113.5691, 127.2418, 90);
+    private final Pose point2Start = poseFactory.of(113.5691, 127.2418, 90);
+    private final Pose point2 = poseFactory.of(128.2709, 49.8728, 180);
 
     public Path path1() {
-        return Paths.line(start,
-                path1).linear(start, path1);
+        return Paths.line(start, point1).linear(start, point1);
     }
 
-
+    public Path path2() {
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
+    }
 
 
        private Command autoRoutine() {
         return sequential(
 
-                instant(() -> shooter.setNVelocity(2000)),
+                instant(() -> shooter.setNVelocity(1800)),
                 waitMs(1000),
                 instant(() -> gateServo.setServoTargetPollen(true)),
                 waitMs(3000),
                 instant(() -> shooter.setNVelocity(0)),
                 instant(() -> gateServo.setServoTargetPollen(false)),
-                follow(follower, path1()));
+                follow(follower, path1()),
+                follow(follower, path2())
+        );
+
+
+
     }
 
     @Override
     public void init() {
         Scheduler.reset();
-        //follower = Constants.create(hardwareMap);
+        follower = Constants.create(hardwareMap);
         follower.setPose(start);//sets the starting point of your Robot
         follower.update();
 
         shooter = new shooterSubsystem(hardwareMap);
+        gateServo = new gatesSubsystem(hardwareMap);
     }
     @Override
     public void start() {

@@ -33,37 +33,42 @@ public class blueAutoShoot extends OpMode {
     private gatesSubsystem gateServo;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    private final Pose start = poseFactory.of(106.5449, 135.2433, 270);
-    private final Pose path1Start = poseFactory.of(106.5449, 135.2433, 270);
-    private final Pose path1 = poseFactory.of(140.6061, 13.9562, 180);
-    private final Pose path1Control1 = poseFactory.of(140.253, 126.911, 0);
-    private final Pose path1Control2 = poseFactory.of(86.1654, 36.724, 0);
 
+    private final Pose start = poseFactory.of(84.8241, 132.1398, 270);
+    private final Pose point1 = poseFactory.of(122.3037, 122.2194, 270);
+    private final Pose point2Start = poseFactory.of(122.3037, 122.2194, 270);
+    private final Pose point2 = poseFactory.of(125.2138, 20.1752, 180);
 
     public Path path1() {
-        return Paths.curve(path1Start, path1Control1, path1Control2, path1).linear(path1Start, path1);
+        return Paths.line(start, point1).linear(start, point1);
+    }
 
+    public Path path2() {
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
     }
     private Command autoRoutine() {
         return sequential(
 
-                instant(() -> shooter.setPVelocity(1650)),
+                instant(() -> shooter.setPVelocity(1800)),
                 waitMs(1000),
                 instant(() -> gateServo.setServoTargetPollen(true)),
                 waitMs(2000),
                 instant(() -> shooter.setPVelocity(0)),
                 instant(() -> gateServo.setServoTargetPollen(false)),
-                follow(follower, path1()));
+                follow(follower, path1()),
+                follow(follower, path2())
+        );
     }
 
     @Override
     public void init() {
         Scheduler.reset();
-        //follower = Constants.create(hardwareMap);
+        follower = Constants.create(hardwareMap);
         follower.setPose(start);//sets the starting point of your Robot
         follower.update();
         intake = new IntakeSubsystem(hardwareMap);
         shooter = new shooterSubsystem(hardwareMap);
+        gateServo = new gatesSubsystem(hardwareMap);
     }
     @Override
     public void start() {
