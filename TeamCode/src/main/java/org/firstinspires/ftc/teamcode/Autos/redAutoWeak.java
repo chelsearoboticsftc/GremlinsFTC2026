@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Autos;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.repeat;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -19,11 +20,10 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.Subsystems.gatesSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.shooterSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystems.gatesSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
-public class redAutoShoot extends OpMode {
+public class redAutoWeak extends OpMode {
 
     private Follower follower;
     private gatesSubsystem gateServo;
@@ -31,31 +31,40 @@ public class redAutoShoot extends OpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(87.0077, 133.8868, 90);
-    private final Pose point1 = poseFactory.of(113.5691, 127.2418, 90);
-    private final Pose point2Start = poseFactory.of(113.5691, 127.2418, 90);
-    private final Pose point2 = poseFactory.of(128.2709, 49.8728, 180);
+    private final Pose start = poseFactory.of(60.1489, 134.5419, 90);
+    private final Pose point1 = poseFactory.of(12.2481, 141.5, 0);
+    private final Pose point1Control1 = poseFactory.of(65.1197, 112.077, 0);
 
     public Path path1() {
-        return Paths.line(start, point1).linear(start, point1);
+        return Paths.curve(start, point1Control1, point1).linear(start, point1);
     }
-
-    public Path path2() {
-        return Paths.line(point2Start, point2).linear(point2Start, point2);
-    }
-
-
        private Command autoRoutine() {
         return sequential(
 
-                instant(() -> shooter.setNVelocity(1800)),
+               waitMs(10000),
+                instant(() -> shooter.setPVelocity(1600)),
+                waitMs(5000),
+
+                instant(() -> gateServo.setServoTargetPollen(true)),
+                waitMs(700),
+                instant(() -> gateServo.setServoTargetPollen(false)),
                 waitMs(1000),
                 instant(() -> gateServo.setServoTargetPollen(true)),
-                waitMs(3000),
+                waitMs(700),
+                instant(() -> gateServo.setServoTargetPollen(false)),
+                waitMs(1000),
+                instant(() -> gateServo.setServoTargetPollen(true)),
+                waitMs(1000),
+                instant(() -> gateServo.setServoTargetPollen(false)),
+                waitMs(1000),
+                instant(() -> gateServo.setServoTargetPollen(true)),
+                waitMs(1000),
+                instant(() -> gateServo.setServoTargetPollen(false)),
+                waitMs(1000),
+
                 instant(() -> shooter.setNVelocity(0)),
                 instant(() -> gateServo.setServoTargetPollen(false)),
-                follow(follower, path1()),
-                follow(follower, path2())
+                follow(follower, path1())
         );
 
 

@@ -17,27 +17,23 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.OpModeStorage;
-import org.firstinspires.ftc.teamcode.Subsystems.IntakeSubsystem;
-import org.firstinspires.ftc.teamcode.Subsystems.shooterSubsystem;
 import org.firstinspires.ftc.teamcode.Subsystems.gatesSubsystem;
+import org.firstinspires.ftc.teamcode.Subsystems.shooterSubsystem;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
-public class blueAutoShoot extends OpMode {
+public class redAutoStrong extends OpMode {
 
     private Follower follower;
-
-    private shooterSubsystem shooter;
-    private IntakeSubsystem intake;
-
     private gatesSubsystem gateServo;
+    private shooterSubsystem shooter;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(84.8241, 132.1398, 270);
-    private final Pose point1 = poseFactory.of(122.3037, 122.2194, 270);
-    private final Pose point2Start = poseFactory.of(122.3037, 122.2194, 270);
-    private final Pose point2 = poseFactory.of(125.2138, 20.1752, 180);
+    private final Pose start = poseFactory.of(87.0077, 133.8868, 90);
+    private final Pose point1 = poseFactory.of(113.5691, 127.2418, 90);
+    private final Pose point2Start = poseFactory.of(113.5691, 127.2418, 90);
+    private final Pose point2 = poseFactory.of(128.2709, 49.8728, 180);
 
     public Path path1() {
         return Paths.line(start, point1).linear(start, point1);
@@ -46,18 +42,23 @@ public class blueAutoShoot extends OpMode {
     public Path path2() {
         return Paths.line(point2Start, point2).linear(point2Start, point2);
     }
-    private Command autoRoutine() {
+
+
+       private Command autoRoutine() {
         return sequential(
 
                 instant(() -> shooter.setPVelocity(1800)),
-                waitMs(1000),
+                waitMs(4000),
                 instant(() -> gateServo.setServoTargetPollen(true)),
-                waitMs(2000),
-                instant(() -> shooter.setPVelocity(0)),
+                waitMs(3000),
+                instant(() -> shooter.setNVelocity(0)),
                 instant(() -> gateServo.setServoTargetPollen(false)),
                 follow(follower, path1()),
                 follow(follower, path2())
         );
+
+
+
     }
 
     @Override
@@ -66,7 +67,7 @@ public class blueAutoShoot extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);//sets the starting point of your Robot
         follower.update();
-        intake = new IntakeSubsystem(hardwareMap);
+
         shooter = new shooterSubsystem(hardwareMap);
         gateServo = new gatesSubsystem(hardwareMap);
     }
